@@ -32,7 +32,7 @@ const UI = {
 };
 /* الصور في مجلد images — استبدل الملفات بنفس الأسماء أو غيّر المسارات هنا */
 const COLLECTIONS = {
-  1:{thumb:"images/gaza.jpg",hero:"images/gaza.jpg",square:true,
+  1:{thumb:"gaza.jpg",hero:"gaza.jpg",square:true,
      images:["images/gallery1-1.svg","images/gallery1-2.svg","images/gallery1-3.svg","images/gallery1-4.svg","images/gallery1-5.svg","images/gallery1-6.svg"],
      title:{en:"Nature Collection",ar:" للتبرع وعرض الحسابات  "},
      desc:{en:"Sunsets, lakes and mountains",ar:"للتبرع وعرض الحسابات والأرقام اضغط هنا  "},
@@ -40,7 +40,7 @@ const COLLECTIONS = {
      cards:[["Lake","البحيرة","Still water at dusk","مياه ساكنة عند الغروب"],["Mountain","الجبل","Snow-capped peaks","قمم مكسوّة بالثلج"],["Forest","الغابة","Tall pine trees","أشجار صنوبر عالية"],["Sunrise","الشروق","First light of day","أول ضوء للنهار"],["Valley","الوادي","Green and quiet","أخضر وهادئ"],["Sky","السماء","Colors of the clouds","ألوان الغيوم"]]},
   /* الإطار الثاني يفتح الصفحة الثالثة المستقلة (page:"page3") = دليل منتجات المقاطعة.
      thumb = صورة الإطار في الصفحة الرئيسية (لم تتغير) — hero = بانر أعلى الصفحة الثالثة */
-  2:{page:"page3",thumb:"images/muqata3a-logo.jpg",hero:"images/muqata3a-logo.jpg",square:true,
+  2:{page:"page3",thumb:"muqata3a-logo.jpg",hero:"muqata3a-logo.jpg",square:true,
      title:{en:"Tech Labs",ar:" وجاهدوا بأموالكم"},
      desc:{en:"Hands-on projects and tools",ar:" لعرض المنتجات والشركات التي تدعم الاحتلال اضغط هنا   "},
      imageTitle:{en:"Boycott Products Guide",ar:"دليل منتجات المقاطعة"},
