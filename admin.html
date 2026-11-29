@@ -50,7 +50,7 @@ function draw(){
  "<label>العنوان</label><input id='ti' value=\""+esc(e.title)+"\">"+
  (f||c?"<label>"+(c?"النص تحت الصورة":"وصف قصير")+"</label><input id='de' value=\""+esc(e.desc)+"\">"+(c?"":"<label>المحتوى اللي بيظهر لما حد يضغط على الإطار</label><div id='blocks'></div><div class=row><button type=button class=g onclick=\"addB('text')\">+ نص</button><button type=button class=g onclick=\"addB('image')\">+ صورة</button><button type=button class=g onclick=\"addB('link')\">+ رابط</button></div>"):"")+(!f&&!c?"<label>النص</label><textarea id='bo' rows=7>"+esc(e.text)+"</textarea>":"")+
  "<label>صورة (اختياري)</label><input id='im' type='file' accept='image/*'>"+(e.image?"<img class=p src='"+esc(e.image)+"'><label><input type=checkbox id=rm style='width:auto'> حذف الصورة</label>":"")+
- "<button onclick='saveItem()'>حفظ ونشر</button>"+(editing?"<button class=g onclick='tab(T)'>إلغاء</button>":"");
+ (true?"<br><label>"+(f?"حجم الصورة الكبيرة في صفحة الإطار":"حجم الصورة")+": <span>"+(+(f?e.heroSize:e.size)||100)+"%</span></label><input type=range min=20 max=100 step=5 id=hs value="+(+(f?e.heroSize:e.size)||100)+" oninput=\"this.previousElementSibling.querySelector('span').textContent=this.value+'%'\">":"")+"<button onclick='saveItem()'>حفظ ونشر</button>"+(editing?"<button class=g onclick='tab(T)'>إلغاء</button>":"");
  if(f){if(EB===null)EB=JSON.parse(JSON.stringify(e.blocks||(e.body?[{type:"text",text:e.body}]:[])));drawBlocks()}
  $("#list").innerHTML=L().map(function(x){return "<div class=card>"+(c&&x.image?"<img class=p style='max-height:60px' src='"+esc(x.image)+"'>":"")+"<b>"+esc(x.title)+"</b><br><small>"+esc(f||c?x.desc:(x.date||""))+"</small><div class=row><button class=g onclick=\"edit('"+x.id+"')\">تعديل</button><button class=d onclick=\"del('"+x.id+"')\">حذف</button></div></div>"}).join("")||"<p>لا يوجد شيء بعد.</p>"}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
@@ -58,7 +58,7 @@ function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"
 function syncB(){if(!EB)return;document.querySelectorAll("[data-b]").forEach(function(el){var p=el.dataset.b.split(":");EB[+p[0]][p[1]]=el.value})}
 function drawBlocks(){var h=EB.map(function(b,i){var t=b.type;
  var body=t=="text"?"<textarea rows=4 data-b='"+i+":text'>"+esc(b.text)+"</textarea>":
- t=="image"?(b.src?"<img class=p src='"+esc(b._prev||b.src)+"'>":"")+"<input type=file accept='image/*' onchange='pickB("+i+",this)'><input data-b='"+i+":caption' placeholder='وصف تحت الصورة (اختياري)' value=\""+esc(b.caption)+"\">":
+ t=="image"?(b.src?"<img class=p src='"+esc(b._prev||b.src)+"'>":"")+"<input type=file accept='image/*' onchange='pickB("+i+",this)'><input data-b='"+i+":caption' placeholder='وصف تحت الصورة (اختياري)' value=\""+esc(b.caption)+"\">"+"<label>حجم الصورة: <span>"+(+b.size||100)+"%</span></label><input type=range min=20 max=100 step=5 data-b='"+i+":size' value="+(+b.size||100)+" oninput=\"this.previousElementSibling.querySelector('span').textContent=this.value+'%'\">":
  "<input data-b='"+i+":label' placeholder='نص الرابط' value=\""+esc(b.label)+"\"><input data-b='"+i+":url' placeholder='https://...' dir=ltr value=\""+esc(b.url)+"\">";
  return "<div class=card><b>"+(t=="text"?"نص":t=="image"?"صورة":"رابط")+" "+(i+1)+"</b>"+body+"<div class=row><button type=button class=g onclick='mvB("+i+",-1)'>↑</button><button type=button class=g onclick='mvB("+i+",1)'>↓</button><button type=button class=d onclick='rmB("+i+")'>حذف</button></div></div>"}).join("");
  $("#blocks").innerHTML=h||"<small>لسه مفيش محتوى. اضغط + نص / + صورة / + رابط.</small>"}
@@ -66,7 +66,7 @@ function addB(t){syncB();EB.push(t=="text"?{type:"text",text:""}:t=="image"?{typ
 function rmB(i){syncB();EB.splice(i,1);drawBlocks()}
 function mvB(i,d){syncB();var j=i+d;if(j<0||j>=EB.length)return;var x=EB[i];EB[i]=EB[j];EB[j]=x;drawBlocks()}
 function pickB(i,el){syncB();EB[i]._file=el.files[0];if(el.files[0]){var r=new FileReader();r.onload=function(){EB[i]._prev=r.result;drawBlocks()};r.readAsDataURL(el.files[0])}}
-function cleanB(){return EB.filter(function(b){return b.type=="text"?b.text&&b.text.trim():b.type=="image"?b.src||b._file:b.url&&b.url.trim()}).map(function(b){var o={type:b.type};if(b.type=="text")o.text=b.text;else if(b.type=="image"){o.src=b.src;o.caption=b.caption||"";if(b._file)o._file=b._file}else{o.label=b.label||b.url;var u=b.url.trim();if(!/^(https?:\/\/|mailto:|tel:)/i.test(u))u="https://"+u;o.url=u}return o})}
+function cleanB(){return EB.filter(function(b){return b.type=="text"?b.text&&b.text.trim():b.type=="image"?b.src||b._file:b.url&&b.url.trim()}).map(function(b){var o={type:b.type};if(b.type=="text")o.text=b.text;else if(b.type=="image"){o.src=b.src;o.caption=b.caption||"";o.size=+b.size||100;if(b._file)o._file=b._file}else{o.label=b.label||b.url;var u=b.url.trim();if(!/^(https?:\/\/|mailto:|tel:)/i.test(u))u="https://"+u;o.url=u}return o})}
 function upBlocks(arr){return arr.reduce(function(p,b){return p.then(function(){if(!b._file)return;return shrink(b._file).then(upload).then(function(u){b.src=u;delete b._file})})},Promise.resolve())}
 function edit(id){editing=id;EB=null;draw();scrollTo(0,0)}
 function saveTop(){var d=donate();d.title=$("#dt").value;d.text=$("#dx").value;save().then(function(){msg("تم الحفظ")}).catch(function(e){msg("فشل: "+e.message,1)})}
@@ -74,8 +74,8 @@ function del(id){if(!confirm("متأكد من الحذف؟"))return;if(T=="cards
 function saveItem(){
  var f=T=="frames",c=T=="cards",o=editing?find(editing):{id:T[0]+Date.now(),image:"",date:new Date().toISOString().slice(0,10)};
  o.title=$("#ti").value.trim();if(!o.title){msg("اكتب عنوان",1);return}
- if(f){syncB();o.desc=$("#de").value;o.blocks=cleanB();delete o.body}else if(c){o.desc=$("#de").value}else o.text=$("#bo").value;
- if($("#rm")&&$("#rm").checked)o.image="";
+ if(f){syncB();o.desc=$("#de").value;o.blocks=cleanB();o.heroSize=+$("#hs").value||100;delete o.body}else if(c){o.desc=$("#de").value}else o.text=$("#bo").value;
+ if(!f)o.size=+$("#hs").value||100;if($("#rm")&&$("#rm").checked)o.image="";
  var file=$("#im").files[0],step=file?shrink(file).then(upload).then(function(p){o.image=p}):Promise.resolve();
  step.then(function(){return f?upBlocks(o.blocks):0}).then(function(){if(!editing)L().push(o);return save()}).then(function(){msg("تم الحفظ. بيظهر في الموقع بعد دقيقة تقريبًا.");tab(T)}).catch(function(e){msg("فشل الحفظ: "+e.message,1)})}
 
