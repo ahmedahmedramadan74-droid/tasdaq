@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>إدارة تسدّق</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:16px;max-width:760px;margin:auto}
+input,textarea,button,select{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border-radius:8px;border:1px solid #444;background:#1c1c1c;color:#fff}
+button{background:#c00;border:0;cursor:pointer;font-weight:700}button.g{background:#333}button.d{background:#600}
+.card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px}.row button{width:auto;flex:1}img.p{max-width:100%;max-height:140px;border-radius:8px}
+#msg{position:sticky;top:0;background:#222;padding:8px;border-radius:8px;display:none}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}.on{background:#c00!important}small{color:#aaa}
+</style></head><body>
+<h2>إدارة موقع تسدّق</h2><div id="msg"></div>
+<div id="login" class="card"><p>الصق مفتاح GitHub (Token) مرة واحدة. بيتحفظ على جهازك فقط.</p>
+<input id="tok" type="password" placeholder="github_pat_..." autocomplete="off"><button onclick="login()">دخول</button>
+<small>لتجربة بدون حفظ حقيقي: افتح الصفحة بـ ?demo</small></div>
+<div id="app" hidden>
+<div class="tabs"><button id="tF" onclick="tab('frames')">الإطارات</button><button id="tA" class="g" onclick="tab('articles')">المقالات</button><button id="tC" class="g" onclick="tab('cards')">صفحة التبرع</button><button class="g" onclick="logout()">خروج</button></div>
+<div id="form" class="card"></div><div id="list"></div></div>
+<script>
+var OWNER="ahmedahmedramadan74-droid",REPO="tasdaq",BR="main",PATH="data/content.json";
+var demo=location.search.indexOf("demo")>-1,T="frames",D=null,SHA=null,editing=null,pendingImg=null;
+var $=function(s){return document.querySelector(s)};
+var SEED=[["البحيرة","مياه ساكنة عند الغروب"],["الجبل","قمم مكسوّة بالثلج"],["الغابة","أشجار صنوبر عالية"],["الشروق","أول ضوء للنهار"],["الوادي","أخضر وهادئ"],["السماء","ألوان الغيوم"]];
+function donate(){if(!D.donate)D.donate={title:"",text:"",cards:SEED.map(function(k,i){return{id:"c"+i,title:k[0],desc:k[1],image:"images/gallery1-"+(i+1)+".svg"}})};return D.donate}
+function L(){return T=="cards"?donate().cards:D[T]}
+function msg(t,bad){var m=$("#msg");m.style.display="block";m.style.color=bad?"#f88":"#8f8";m.textContent=t;setTimeout(function(){m.style.display="none"},6000)}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function api(p,o){o=o||{};o.headers={Authorization:"Bearer "+localStorage.tk,Accept:"application/vnd.github+json"};
+ return fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+p,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function load(){
+ if(demo){D=JSON.parse(localStorage.demoD||"null")||{frames:[],articles:[]};return Promise.resolve()}
+ return api(PATH+"?ref="+BR+"&t="+Date.now()).then(function(j){SHA=j.sha;D=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))})}
+function save(){
+ if(demo){localStorage.demoD=JSON.stringify(D);return Promise.resolve()}
+ return api(PATH,{method:"PUT",body:JSON.stringify({message:"admin: update content",branch:BR,sha:SHA,content:b64(JSON.stringify(D,null,1))})}).then(function(j){SHA=j.content.sha})}
+function shrink(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){
+ var s=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85))};i.onerror=no;i.src=r.result};r.readAsDataURL(file)})}
+function upload(dataUrl){
+ if(demo)return Promise.resolve(dataUrl);
+ var p="images/uploads/"+Date.now()+".jpg";
+ return api(p,{method:"PUT",body:JSON.stringify({message:"admin: upload image",branch:BR,content:dataUrl.split(",")[1]})}).then(function(){return p})}
+function login(){localStorage.tk=$("#tok").value.trim();start()}
+function logout(){delete localStorage.tk;location.reload()}
+function start(){if(!demo&&!localStorage.tk)return;
+ load().then(function(){$("#login").hidden=true;$("#app").hidden=false;tab(T)}).catch(function(e){msg("فشل الدخول أو التحميل ("+e.message+"). تأكد من المفتاح.",1);if(!demo)delete localStorage.tk})}
+function tab(t){T=t;editing=null;pendingImg=null;$("#tF").className=t=="frames"?"":"g";$("#tA").className=t=="articles"?"":"g";$("#tC").className=t=="cards"?"":"g";draw()}
+function find(id){return L().filter(function(x){return x.id==id})[0]}
+function draw(){
+ var f=T=="frames",c=T=="cards",e=editing?find(editing):{};
+ $("#form").innerHTML=(c?"<div class=card><b>عنوان ونص أعلى صفحة التبرع</b> <small>(اتركهم فاضيين = الأصلي)</small><input id='dt' placeholder='العنوان' value=\""+esc(donate().title)+"\"><textarea id='dx' rows=3 placeholder='النص'>"+esc(donate().text)+"</textarea><button class=g onclick='saveTop()'>حفظ العنوان والنص</button></div>":"")+"<h3>"+(editing?"تعديل":"إضافة")+" "+(f?"إطار":c?"مربع":"مقال")+"</h3>"+
+ "<label>العنوان</label><input id='ti' value=\""+esc(e.title)+"\">"+
+ (f||c?"<label>"+(c?"النص تحت الصورة":"وصف قصير")+"</label><input id='de' value=\""+esc(e.desc)+"\">"+(c?"":"<label>النص الكامل</label><textarea id='bo' rows=5>"+esc(e.body)+"</textarea>"):"")+(!f&&!c?"<label>النص</label><textarea id='bo' rows=7>"+esc(e.text)+"</textarea>":"")+
+ "<label>صورة (اختياري)</label><input id='im' type='file' accept='image/*'>"+(e.image?"<img class=p src='"+esc(e.image)+"'><label><input type=checkbox id=rm style='width:auto'> حذف الصورة</label>":"")+
+ "<button onclick='saveItem()'>حفظ ونشر</button>"+(editing?"<button class=g onclick='tab(T)'>إلغاء</button>":"");
+ $("#list").innerHTML=L().map(function(x){return "<div class=card>"+(c&&x.image?"<img class=p style='max-height:60px' src='"+esc(x.image)+"'>":"")+"<b>"+esc(x.title)+"</b><br><small>"+esc(f||c?x.desc:(x.date||""))+"</small><div class=row><button class=g onclick=\"edit('"+x.id+"')\">تعديل</button><button class=d onclick=\"del('"+x.id+"')\">حذف</button></div></div>"}).join("")||"<p>لا يوجد شيء بعد.</p>"}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function edit(id){editing=id;draw();scrollTo(0,0)}
+function saveTop(){var d=donate();d.title=$("#dt").value;d.text=$("#dx").value;save().then(function(){msg("تم الحفظ")}).catch(function(e){msg("فشل: "+e.message,1)})}
+function del(id){if(!confirm("متأكد من الحذف؟"))return;if(T=="cards")donate().cards=donate().cards.filter(function(x){return x.id!=id});else D[T]=D[T].filter(function(x){return x.id!=id});save().then(function(){msg("تم الحذف");draw()}).catch(function(e){msg("فشل: "+e.message,1)})}
+function saveItem(){
+ var f=T=="frames",c=T=="cards",o=editing?find(editing):{id:T[0]+Date.now(),image:"",date:new Date().toISOString().slice(0,10)};
+ o.title=$("#ti").value.trim();if(!o.title){msg("اكتب عنوان",1);return}
+ if(f){o.desc=$("#de").value;o.body=$("#bo").value}else if(c){o.desc=$("#de").value}else o.text=$("#bo").value;
+ if($("#rm")&&$("#rm").checked)o.image="";
+ var file=$("#im").files[0],step=file?shrink(file).then(upload).then(function(p){o.image=p}):Promise.resolve();
+ step.then(function(){if(!editing)L().push(o);return save()}).then(function(){msg("تم الحفظ. بيظهر في الموقع بعد دقيقة تقريبًا.");tab(T)}).catch(function(e){msg("فشل الحفظ: "+e.message,1)})}
+start();
+</script></body></html>
