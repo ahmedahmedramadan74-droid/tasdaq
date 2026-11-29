@@ -6,14 +6,14 @@ button{background:#c00;border:0;cursor:pointer;font-weight:700}button.g{backgrou
 .card{background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0}
 .row{display:flex;gap:8px}.row button{width:auto;flex:1}img.p{max-width:100%;max-height:140px;border-radius:8px}
 #msg{position:sticky;top:0;background:#222;padding:8px;border-radius:8px;display:none}
-.tabs{display:flex;gap:8px}.tabs button{flex:1}.on{background:#c00!important}small{color:#aaa}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1 1 auto;width:auto}.on{background:#c00!important}small{color:#aaa}
 </style></head><body>
 <h2>إدارة موقع تسدّق</h2><div id="msg"></div>
 <div id="login" class="card"><p>الصق مفتاح GitHub (Token) مرة واحدة. بيتحفظ على جهازك فقط.</p>
 <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off"><button onclick="login()">دخول</button>
 <small>لتجربة بدون حفظ حقيقي: افتح الصفحة بـ ?demo</small></div>
 <div id="app" hidden>
-<div class="tabs"><button id="tF" onclick="tab('frames')">الإطارات</button><button id="tA" class="g" onclick="tab('articles')">المقالات</button><button id="tC" class="g" onclick="tab('cards')">صفحة التبرع</button><button class="g" onclick="logout()">خروج</button></div>
+<div class="tabs"><button id="tF" onclick="tab('frames')">الإطارات</button><button id="tA" class="g" onclick="tab('articles')">المقالات</button><button id="tC" class="g" onclick="tab('cards')">صفحة التبرع</button><button id="tH" class="g" onclick="tab('home')">الصفحة الرئيسية</button><button class="g" onclick="logout()">خروج</button></div>
 <div id="form" class="card"></div><div id="list"></div></div>
 <script>
 var OWNER="ahmedahmedramadan74-droid",REPO="tasdaq",BR="main",PATH="data/content.json";
@@ -42,7 +42,7 @@ function login(){localStorage.tk=$("#tok").value.trim();start()}
 function logout(){delete localStorage.tk;location.reload()}
 function start(){if(!demo&&!localStorage.tk)return;
  load().then(function(){$("#login").hidden=true;$("#app").hidden=false;tab(T)}).catch(function(e){msg("فشل الدخول أو التحميل ("+e.message+"). تأكد من المفتاح.",1);if(!demo)delete localStorage.tk})}
-function tab(t){T=t;editing=null;pendingImg=null;$("#tF").className=t=="frames"?"":"g";$("#tA").className=t=="articles"?"":"g";$("#tC").className=t=="cards"?"":"g";draw()}
+function tab(t){T=t;editing=null;pendingImg=null;$("#tF").className=t=="frames"?"":"g";$("#tA").className=t=="articles"?"":"g";$("#tC").className=t=="cards"?"":"g";$("#tH").className=t=="home"?"":"g";if(t=="home")return drawHome();draw()}
 function find(id){return L().filter(function(x){return x.id==id})[0]}
 function draw(){
  var f=T=="frames",c=T=="cards",e=editing?find(editing):{};
@@ -63,5 +63,27 @@ function saveItem(){
  if($("#rm")&&$("#rm").checked)o.image="";
  var file=$("#im").files[0],step=file?shrink(file).then(upload).then(function(p){o.image=p}):Promise.resolve();
  step.then(function(){if(!editing)L().push(o);return save()}).then(function(){msg("تم الحفظ. بيظهر في الموقع بعد دقيقة تقريبًا.");tab(T)}).catch(function(e){msg("فشل الحفظ: "+e.message,1)})}
+
+var HS={heroTitle:"Tasadaq Wansor",heroSub:" 2026/11/14",lead:"نحن مجموعة من الباحثين المتخصصين نقوم بجمع حسابات إنستغرام وأرقام هواتف الأشخاص الأكثر احتياجاً في قطاع غزه وذلك بهدف إيصال الصدقات إليهم نحن لا نتبع لأي منظمات خيرية او جهات أخرى Tasadaq Wansor لقد تلقينا العديد من الرسائل التي تستفسر عن حسابات موثوقة يمكن التبرع من خلالها ولذلك، قمنا بإنشاء موقع تصدّق وانصر",sectionTitle:"يجري حالياً تحديث الموقع وهناك المزيد في الطريق وسنوافيكم بالمستجدات فور إضافة تحديثات أخرى",
+f1:{title:"للتبرع وعرض الحسابات",desc:"للتبرع وعرض الحسابات والأرقام اضغط هنا"},f2:{title:"وجاهدوا بأموالكم",desc:"لعرض المنتجات والشركات التي تدعم الاحتلال اضغط هنا"}};
+var HP={};
+function home(){if(!D.home)D.home={};var h=D.home;if(!h.f1)h.f1={};if(!h.f2)h.f2={};return h}
+function drawHome(){
+ var h=home();function v(x,k){return esc(x[k]!=null&&x[k]!==""?x[k]:HS[k])}function w(x,d,k){return esc(x[k]!=null&&x[k]!==""?x[k]:d[k])}
+ function im(lbl,id,u){return "<label>"+lbl+"</label><input id='"+id+"' type='file' accept='image/*'>"+(u?"<img class=p src='"+esc(u)+"'><label><input type=checkbox id='"+id+"x' style='width:auto'> رجوع للصورة الأصلية</label>":"")}
+ $("#form").innerHTML="<h3>الصفحة الرئيسية</h3><small>الخانات معبّية بالنص الحالي. عدّل اللي تريده واضغط حفظ.</small>"+
+ im("الصورة الدائرية الكبيرة","hc",h.circleImage)+
+ "<label>العنوان الكبير</label><input id='ht' value=\""+v(h,"heroTitle")+"\"><label>التاريخ / السطر تحت العنوان</label><input id='hs' value=\""+v(h,"heroSub")+"\"><label>النص التعريفي</label><textarea id='hl' rows=6>"+v(h,"lead")+"</textarea><label>سطر \"الموقع قيد التحديث\"</label><textarea id='hx' rows=3>"+v(h,"sectionTitle")+"</textarea>"+
+ "<hr><b>الإطار الأول</b><label>العنوان</label><input id='a1t' value=\""+w(h.f1,HS.f1,"title")+"\"><label>الوصف</label><input id='a1d' value=\""+w(h.f1,HS.f1,"desc")+"\">"+im("صورة الإطار","a1i",h.f1.image)+
+ "<hr><b>الإطار الثاني</b><label>العنوان</label><input id='a2t' value=\""+w(h.f2,HS.f2,"title")+"\"><label>الوصف</label><input id='a2d' value=\""+w(h.f2,HS.f2,"desc")+"\">"+im("صورة الإطار","a2i",h.f2.image)+
+ "<button onclick='saveHome()'>حفظ ونشر</button>";
+ $("#list").innerHTML=""}
+function pic(id,cur){var f=$("#"+id).files[0],x=$("#"+id+"x");if(x&&x.checked)return Promise.resolve("");return f?shrink(f).then(upload):Promise.resolve(cur)}
+function saveHome(){
+ var h=home();function ch(v,d){v=v.trim();return v===String(d).trim()?"":v}
+ h.heroTitle=ch($("#ht").value,HS.heroTitle);h.heroSub=ch($("#hs").value,HS.heroSub);h.lead=ch($("#hl").value,HS.lead);h.sectionTitle=ch($("#hx").value,HS.sectionTitle);
+ h.f1.title=ch($("#a1t").value,HS.f1.title);h.f1.desc=ch($("#a1d").value,HS.f1.desc);h.f2.title=ch($("#a2t").value,HS.f2.title);h.f2.desc=ch($("#a2d").value,HS.f2.desc);
+ pic("hc",h.circleImage).then(function(p){h.circleImage=p;return pic("a1i",h.f1.image)}).then(function(p){h.f1.image=p;return pic("a2i",h.f2.image)}).then(function(p){h.f2.image=p;return save()})
+ .then(function(){msg("تم الحفظ. بيظهر في الموقع بعد دقيقة تقريبًا.");drawHome()}).catch(function(e){msg("فشل الحفظ: "+e.message,1)})}
 start();
 </script></body></html>
