@@ -1,6 +1,6 @@
 /* يعرض الإطارات والمقالات المضافة من صفحة الإدارة (data/content.json). لا يغيّر شيئًا في الإطارات الأصلية. */
 (function(){
- var C={frames:[],articles:[],donate:null};
+ var C={frames:[],articles:[],donate:null,home:null};
  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  var nl=function(s){return esc(s).replace(/\n/g,"<br>")};
  var img=function(u){return u&&/^(images\/|https:\/\/)/.test(u)?u:""};
@@ -26,6 +26,21 @@
    return '<article class="dyn-article">'+(img(a.image)?'<img class="dyn-img" src="'+esc(img(a.image))+'" alt="">':'')+'<h4>'+esc(a.title)+'</h4><small>'+esc(a.date||"")+'</small><p>'+nl(a.text)+'</p></article>'}).join("");
  }
 
+
+ function applyHome(){
+  var h=C.home; if(!h)return;
+  function set(sel,t){if(t){var e=document.querySelector(sel);if(e)e.textContent=t}}
+  set('[data-i18n="heroTitle"]',h.heroTitle);set('[data-i18n="heroSub"]',h.heroSub);set('[data-i18n="lead"]',h.lead);set('[data-i18n="sectionTitle"]',h.sectionTitle);
+  if(img(h.circleImage)){var c=document.getElementById("homeCircle");if(c)c.src=img(h.circleImage)}
+  [["1",h.f1],["2",h.f2]].forEach(function(p){var f=p[1];if(!f)return;var b=document.querySelector('#frames .frame[data-id="'+p[0]+'"]');if(!b)return;
+   if(f.title){var t=b.querySelector("h4");if(t)t.textContent=f.title}
+   if(f.desc){var d=b.querySelector("p");if(d)d.textContent=f.desc}
+   if(img(f.image)){var m=b.querySelector("img.thumb");if(m)m.src=img(f.image)}});
+ }
+ function homeHook(){
+  if(typeof applyLang!=="function")return;
+  var o=applyLang; window.applyLang=applyLang=function(l){o(l);applyHome()};
+ }
  function donateHook(){
   if(typeof renderGallery!=="function")return;
   var orig=renderGallery;
@@ -41,9 +56,9 @@
    }
   };
  }
- donateHook();
+ donateHook();homeHook();
  fetch("data/content.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
-  C.frames=j.frames||[];C.articles=j.articles||[];C.donate=j.donate||null;render();
+  C.frames=j.frames||[];C.articles=j.articles||[];C.donate=j.donate||null;C.home=j.home||null;render();applyHome();
   new MutationObserver(function(){if(!document.querySelector("#frames .dyn-frame")&&C.frames.length)render()}).observe(document.getElementById("frames"),{childList:true});
  }).catch(function(){});
 })();
