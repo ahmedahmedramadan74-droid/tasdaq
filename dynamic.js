@@ -14,19 +14,37 @@
    if(b.type==="link"&&safeUrl(b.url))return '<p><a class="dyn-link" href="'+esc(safeUrl(b.url))+'" target="_blank" rel="noopener noreferrer">'+esc(b.label||b.url)+'</a></p>';
    return ""}).join("");
  }
- function modal(html){
-  var o=document.createElement("div");o.className="dyn-modal";
-  o.innerHTML='<div class="dyn-box"><button class="dyn-x" aria-label="close">×</button>'+html+'</div>';
-  o.onclick=function(e){if(e.target===o||e.target.className==="dyn-x")o.remove()};
-  document.body.appendChild(o);
+ var dynOpen=false,dynY=0;
+ function dynPage(){
+  var p=document.getElementById("dynPage");
+  if(!p){p=document.createElement("main");p.id="dynPage";p.className="view";p.hidden=true;
+   p.innerHTML='<button id="dynBack" class="back"></button><img id="dynHero" class="gallery-hero" src="" alt=""><h2 id="dynTitle" class="g-title"></h2><div id="dynBody" class="dyn-body"></div>';
+   document.getElementById("gallery").parentNode.appendChild(p);
+   p.querySelector("#dynBack").onclick=function(){if(dynOpen){try{history.back()}catch(e){closeDyn()}}};
+  }
+  return p;
  }
+ function openDyn(f){
+  var p=dynPage(),hero=p.querySelector("#dynHero"),bb=document.getElementById("backBtn");
+  p.querySelector("#dynBack").textContent=bb?bb.textContent:"←";
+  if(img(f.image)){hero.src=img(f.image);hero.hidden=false}else{hero.removeAttribute("src");hero.hidden=true}
+  p.querySelector("#dynTitle").textContent=f.title||"";
+  p.querySelector("#dynBody").innerHTML=blocksHtml(f);
+  dynY=window.scrollY;document.getElementById("home").hidden=true;p.hidden=false;scrollTo(0,0);dynOpen=true;
+  try{history.pushState({d:1,dyn:1},"")}catch(e){}
+ }
+ function closeDyn(){
+  var p=document.getElementById("dynPage");if(p)p.hidden=true;
+  document.getElementById("home").hidden=false;scrollTo(0,dynY);dynOpen=false;
+ }
+ addEventListener("popstate",function(){if(dynOpen)closeDyn()});
  function render(){
   var fr=document.getElementById("frames"); if(!fr) return;
   fr.querySelectorAll(".dyn-frame").forEach(function(n){n.remove()});
   C.frames.forEach(function(f){
    var b=document.createElement("button");b.className="frame dyn-frame";b.dataset.dyn=f.id;
    b.innerHTML='<div><h4>'+esc(f.title)+'</h4><p>'+esc(f.desc)+'</p></div>'+(img(f.image)?'<img class="thumb" src="'+esc(img(f.image))+'" alt="">':'');
-   b.onclick=function(){modal((img(f.image)?'<img class="dyn-img" src="'+esc(img(f.image))+'" alt="">':'')+'<h2>'+esc(f.title)+'</h2>'+blocksHtml(f))};
+   b.onclick=function(){openDyn(f)};
    fr.appendChild(b);
   });
   var sec=document.getElementById("dynArticles");
