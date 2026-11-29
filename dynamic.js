@@ -4,6 +4,16 @@
  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  var nl=function(s){return esc(s).replace(/\n/g,"<br>")};
  var img=function(u){return u&&/^(images\/|https:\/\/)/.test(u)?u:""};
+
+ function safeUrl(u){return /^(https?:\/\/|mailto:|tel:)/i.test(u||"")?u:""}
+ function blocksHtml(f){
+  var bl=f.blocks||(f.body?[{type:"text",text:f.body}]:[]);
+  return bl.map(function(b){
+   if(b.type==="text")return '<p>'+nl(b.text)+'</p>';
+   if(b.type==="image"&&img(b.src))return '<figure class="dyn-fig"><img class="dyn-img" src="'+esc(img(b.src))+'" alt="">'+(b.caption?'<figcaption>'+esc(b.caption)+'</figcaption>':'')+'</figure>';
+   if(b.type==="link"&&safeUrl(b.url))return '<p><a class="dyn-link" href="'+esc(safeUrl(b.url))+'" target="_blank" rel="noopener noreferrer">'+esc(b.label||b.url)+'</a></p>';
+   return ""}).join("");
+ }
  function modal(html){
   var o=document.createElement("div");o.className="dyn-modal";
   o.innerHTML='<div class="dyn-box"><button class="dyn-x" aria-label="close">×</button>'+html+'</div>';
@@ -16,7 +26,7 @@
   C.frames.forEach(function(f){
    var b=document.createElement("button");b.className="frame dyn-frame";b.dataset.dyn=f.id;
    b.innerHTML='<div><h4>'+esc(f.title)+'</h4><p>'+esc(f.desc)+'</p></div>'+(img(f.image)?'<img class="thumb" src="'+esc(img(f.image))+'" alt="">':'');
-   b.onclick=function(){modal((img(f.image)?'<img class="dyn-img" src="'+esc(img(f.image))+'" alt="">':'')+'<h2>'+esc(f.title)+'</h2><p>'+nl(f.body)+'</p>')};
+   b.onclick=function(){modal((img(f.image)?'<img class="dyn-img" src="'+esc(img(f.image))+'" alt="">':'')+'<h2>'+esc(f.title)+'</h2>'+blocksHtml(f))};
    fr.appendChild(b);
   });
   var sec=document.getElementById("dynArticles");
