@@ -1,0 +1,49 @@
+/* يعرض الإطارات والمقالات المضافة من صفحة الإدارة (data/content.json). لا يغيّر شيئًا في الإطارات الأصلية. */
+(function(){
+ var C={frames:[],articles:[],donate:null};
+ var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+ var nl=function(s){return esc(s).replace(/\n/g,"<br>")};
+ var img=function(u){return u&&/^(images\/|https:\/\/)/.test(u)?u:""};
+ function modal(html){
+  var o=document.createElement("div");o.className="dyn-modal";
+  o.innerHTML='<div class="dyn-box"><button class="dyn-x" aria-label="close">×</button>'+html+'</div>';
+  o.onclick=function(e){if(e.target===o||e.target.className==="dyn-x")o.remove()};
+  document.body.appendChild(o);
+ }
+ function render(){
+  var fr=document.getElementById("frames"); if(!fr) return;
+  fr.querySelectorAll(".dyn-frame").forEach(function(n){n.remove()});
+  C.frames.forEach(function(f){
+   var b=document.createElement("button");b.className="frame dyn-frame";b.dataset.dyn=f.id;
+   b.innerHTML='<div><h4>'+esc(f.title)+'</h4><p>'+esc(f.desc)+'</p></div>'+(img(f.image)?'<img class="thumb" src="'+esc(img(f.image))+'" alt="">':'');
+   b.onclick=function(){modal((img(f.image)?'<img class="dyn-img" src="'+esc(img(f.image))+'" alt="">':'')+'<h2>'+esc(f.title)+'</h2><p>'+nl(f.body)+'</p>')};
+   fr.appendChild(b);
+  });
+  var sec=document.getElementById("dynArticles");
+  if(!C.articles.length){if(sec)sec.remove();return}
+  if(!sec){sec=document.createElement("section");sec.id="dynArticles";fr.parentNode.appendChild(sec)}
+  sec.innerHTML='<hr><h3 class="section-title">المقالات</h3>'+C.articles.map(function(a){
+   return '<article class="dyn-article">'+(img(a.image)?'<img class="dyn-img" src="'+esc(img(a.image))+'" alt="">':'')+'<h4>'+esc(a.title)+'</h4><small>'+esc(a.date||"")+'</small><p>'+nl(a.text)+'</p></article>'}).join("");
+ }
+
+ function donateHook(){
+  if(typeof renderGallery!=="function")return;
+  var orig=renderGallery;
+  window.renderGallery=renderGallery=function(id){
+   orig(id);
+   var d=C.donate; if(String(id)!=="1"||!d)return;
+   if(d.title){var t=document.getElementById("gTitle");if(t)t.textContent=d.title}
+   if(d.text){var x=document.getElementById("gText");if(x)x.textContent=d.text}
+   if(d.cards){
+    var cb=typeof copyBtn==="function"?copyBtn:function(){return""};
+    document.getElementById("grid").innerHTML=d.cards.map(function(k){
+     return '<article class="card"><img src="'+esc(img(k.image)||"images/gallery1-1.svg")+'" alt="" loading="lazy"><h5><span>'+esc(k.title)+'</span>'+cb("copyName")+'</h5><p><span>'+nl(k.desc)+'</span>'+cb("copyDesc")+'</p></article>'}).join("");
+   }
+  };
+ }
+ donateHook();
+ fetch("data/content.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){
+  C.frames=j.frames||[];C.articles=j.articles||[];C.donate=j.donate||null;render();
+  new MutationObserver(function(){if(!document.querySelector("#frames .dyn-frame")&&C.frames.length)render()}).observe(document.getElementById("frames"),{childList:true});
+ }).catch(function(){});
+})();
