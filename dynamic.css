@@ -1,8 +1,6 @@
 .dyn-article{background:var(--card,#111);border:1px solid #2a2a2a;border-radius:var(--r,16px);padding:18px 22px;margin:0 0 16px}
 .dyn-article h4{font-size:1.15rem;margin:8px 0 2px}.dyn-article small{color:#999}.dyn-article p{color:#ddd;line-height:1.8;margin-top:8px}
 .dyn-img{width:100%;max-height:340px;object-fit:cover;border-radius:12px}
-.dyn-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
-.dyn-box{background:#0a0a0a;border:2px solid var(--red,#e00);border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px;position:relative;color:#fff}
-.dyn-box h2{margin:12px 0}.dyn-box p{line-height:1.9;color:#ddd}
-.dyn-x{position:absolute;top:8px;inset-inline-end:12px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
 .dyn-fig{margin:12px 0}.dyn-fig figcaption{color:#aaa;font-size:.85rem;margin-top:4px}.dyn-link{color:#fff;background:var(--red,#e00);padding:8px 16px;border-radius:999px;text-decoration:none;display:inline-block;font-weight:700}
+
+.dyn-body p{line-height:1.9;color:#ddd;margin:10px 0}.dyn-body .dyn-img{max-height:none}#dynHero[hidden]{display:none}
