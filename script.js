@@ -7,7 +7,7 @@
    ضع رابط قناتك بين علامتي التنصيص، مثل: "https://t.me/اسم_القناة"
    لم يُعثر على رابط في ملفات المشروع، لذلك تُرك فارغًا عمدًا.
    ===================================================================== */
-const TELEGRAM_URL="";
+const TELEGRAM_URL=(window.SITE_CONTENT&&window.SITE_CONTENT.telegram_url)||"";
 
 const IMAGES={
   homeCircle:"images/home-circle.svg"          // الصفحة الرئيسية: الصورة الدائرية الكبيرة
@@ -19,30 +19,34 @@ const IMAGES={
 
 /* ========= المحتوى (عدّل النصوص والصور من هنا) ========= */
 const UI = {
-  en:{siteUrl:"Tasadaq Wansor Telegram",brand:"Tasadaq Wansor",langLabel:"Language",joinLabel:"Join our Telegram channel",joinMissing:"Add the Telegram channel link in script.js (TELEGRAM_URL)",heroTitle:"Learn. Build. Secure.",heroSub:"Practical tech knowledge for everyone",
-      lead:"Welcome to Tasadaq Wansor, your home for hands-on tutorials, tools and ideas. Pick a collection below to explore photos and stories.",
-      sectionTitle:"Explore Collections",back:"← Back",copied:"Copied successfully ✓",copyName:"Copy name",copyDesc:"Copy description",noVideo:"Add this video link in script.js (COLLECTIONS → video → url)",
+  en:{siteUrl:"Tasadaq Wansor Telegram",brand:"Tasadaq Wansor",langLabel:"Language",joinLabel:"Join our Telegram channel",joinMissing:"Getting things ready",heroTitle:"Tasadaq Wansor",heroSub:"2026/11/14",
+      lead:"We are a group of specialist researchers who collect Instagram accounts and phone numbers of the people most in need in the Gaza Strip, so that donations reach them. We are not affiliated with any charity or other organisation. Tasadaq Wansor: we received many messages asking which accounts can be trusted for donations, so we built the Tasadaq Wansor site.",
+      sectionTitle:"The site is being updated and there is more on the way. We will keep you posted as soon as new updates are added.",back:"← Back",copied:"Copied successfully ✓",copyName:"Copy name",copyDesc:"Copy description",views:"Views",noVideo:"Add this video link in script.js (COLLECTIONS → video → url)",
       p3SearchLabel:"Search the products guide",p3Empty:"No products match your search.",
       p3Note:"Entries summarize the linked sources. Boycott calls and accusations are attributed to the named campaign groups or publications and are not independent findings of this site. Please open the source link and verify before sharing. Last reviewed: 13 Nov 2026."},
-  ar:{siteUrl:"Tasadaq Wansor Telegram",brand:"Tasadaq Wansor",langLabel:"اللغة",joinLabel:"انضم إلى قناتنا على تليجرام",joinMissing:"أضف رابط قناة التليجرام في script.js (TELEGRAM_URL)",heroTitle:"Tasadaq Wansor",heroSub:" 2026/11/14",
+  ar:{siteUrl:"Tasadaq Wansor Telegram",brand:"Tasadaq Wansor",langLabel:"اللغة",joinLabel:"انضم إلى قناتنا على تليجرام",joinMissing:"يتم التجهيز",heroTitle:"تصدق وانصر - Tasdaq w ansor",heroSub:" 2026/11/14",
       lead:"نحن مجموعة من الباحثين المتخصصين نقوم بجمع حسابات إنستغرام وأرقام هواتف الأشخاص الأكثر احتياجاً في قطاع غزه وذلك بهدف إيصال الصدقات إليهم نحن لا نتبع لأي منظمات خيرية او جهات أخرى Tasadaq Wansor لقد تلقينا العديد من الرسائل التي تستفسر عن حسابات موثوقة يمكن التبرع من خلالها ولذلك، قمنا بإنشاء موقع تصدّق وانصر",
-      sectionTitle:" يجري حالياً تحديث الموقع وهناك المزيد في الطريق وسنوافيكم بالمستجدات فور إضافة تحديثات أخرى     ",back:"→ رجوع",copied:"تم النسخ بنجاح ✓",copyName:"نسخ الاسم",copyDesc:"نسخ الوصف",noVideo:"أضف رابط الفيديو في script.js (COLLECTIONS ← video ← url)",
+      sectionTitle:" يجري حالياً تحديث الموقع وهناك المزيد في الطريق وسنوافيكم بالمستجدات فور إضافة تحديثات أخرى     ",back:"→ رجوع",copied:"تم النسخ بنجاح ✓",copyName:"نسخ الاسم",copyDesc:"نسخ الوصف",views:"عدد الزيارات",noVideo:"أضف رابط الفيديو في script.js (COLLECTIONS ← video ← url)",
       p3SearchLabel:"ابحث في دليل المنتجات",p3Empty:"لا توجد منتجات مطابقة لبحثك.",
       p3Note:"المعلومات ملخّصة من المصادر المرفقة. دعوات المقاطعة والاتهامات منسوبة إلى الجهات أو المنشورات المذكورة، وليست نتائج تحقق مستقلة من هذا الموقع. افتح رابط المصدر وتحقق منه قبل المشاركة. آخر مراجعة: 13 نوفمبر 2026."}
 };
 /* الصور في مجلد images — استبدل الملفات بنفس الأسماء أو غيّر المسارات هنا */
 const COLLECTIONS = {
-  1:{thumb:"gaza.jpg",hero:"gaza.jpg",square:true,
-     images:["images/gallery1-1.svg","images/gallery1-2.svg","images/gallery1-3.svg","images/gallery1-4.svg","images/gallery1-5.svg","images/gallery1-6.svg"],
-     title:{en:"Nature Collection",ar:" للتبرع وعرض الحسابات  "},
-     desc:{en:"Sunsets, lakes and mountains",ar:"للتبرع وعرض الحسابات والأرقام اضغط هنا  "},
-     text:{en:"A calm journey through landscapes at golden hour. Each card below opens a different scene from the collection.",ar:"  قال رسول الله صلى الله عليه وسلم ما من امرئ يخذل امرأً مسلماً في موضع تنتهك فيه حرمته وينتقص فيه من عرضه إلا خذله الله في موطن يحب فيه نصرته وما من امرئ ينصر مسلماً في موضع ينتقص فيه من عرضة وينتهك فية من حرمتة إلا نصره الله في موطن يحب نصرته  "},
-     cards:[["Lake","البحيرة","Still water at dusk","مياه ساكنة عند الغروب"],["Mountain","الجبل","Snow-capped peaks","قمم مكسوّة بالثلج"],["Forest","الغابة","Tall pine trees","أشجار صنوبر عالية"],["Sunrise","الشروق","First light of day","أول ضوء للنهار"],["Valley","الوادي","Green and quiet","أخضر وهادئ"],["Sky","السماء","Colors of the clouds","ألوان الغيوم"]]},
+  1:{thumb:"images/donation-cards.jpg",hero:"images/donation-cards.jpg",square:true,
+     images:["/uploads/417d3b1f660ae90a2d088ddb.jpg","/uploads/eeafe7729d1ac7d4256b8e7e.jpg","/uploads/6038695778682037800aafcc.jpg","/uploads/de7dd6161b312e150f9a351a.jpg","/uploads/4454b4876f950c8a0197c362.jpg","/uploads/37e0092ef2512984de4bbbd4.jpg","/uploads/c17533b848511b94b0867989.jpg","/uploads/5eaa9a7c4f7bc256c9e45e06.jpg","/uploads/f38fe945b431abf4003848ba.jpg","/uploads/85f95bd7b79b8254f0e36295.jpg","/uploads/4bc4c820502d7184643b8930.jpg","/uploads/1d23d0277b04ae6233cf804a.jpg"],
+     title:{en:"Donate and view accounts",ar:" للتبرع وعرض الحسابات  "},
+     desc:{en:"To donate and see the accounts and numbers, tap here",ar:"للتبرع وعرض الحسابات والأرقام اضغط هنا  "},
+     text:{en:"The Messenger of Allah, peace be upon him, said: no man forsakes a Muslim in a place where his honour is violated and his dignity is attacked, except that Allah will forsake him in a place where he would have loved His support; and no man supports a Muslim in a place where his honour is diminished and his sanctity violated, except that Allah will support him in a place where he would have loved His support.",ar:"  قال رسول الله صلى الله عليه وسلم ما من امرئ يخذل امرأً مسلماً في موضع تنتهك فيه حرمته وينتقص فيه من عرضه إلا خذله الله في موطن يحب فيه نصرته وما من امرئ ينصر مسلماً في موضع ينتقص فيه من عرضة وينتهك فية من حرمتة إلا نصره الله في موطن يحب نصرته  "},
+     skipIds:[1,2,3,4,5,6,9],
+     heroVideo:"/1-case-reel-land.mp4",
+     heroPoster:"/2-case-reel-land.jpg",
+     heroRatio:"16 / 9",
+     cards:[["Joud and Nawal Hajeel","جود ونوال هجيع","Two children burned in Gaza City","طفلان مصابان بحروق من مدينة غزة"],["Saed Mahra and his children","سائد مهرة وأولاده","A father caring for three children with disabilities in a tent","أب يرعى ثلاثة أطفال من ذوي الاحتياجات الخاصة في خيمة"],["Ahmed Abu Loghd","أحمد أبو لغد","A six-year-old child with malnutrition","طفل عمره 6 سنوات يعاني سوء التغذية"],["Ibrahim Abu Saraya","إبراهيم أبو سرايا","A child with malnutrition after repeated displacement","طفل يعاني سوء التغذية بعد النزوح المتكرر"],["Mohammed Al-Daama","محمد الدعمة","A child with disabilities in Halawa camp, northern Gaza","طفل من ذوي الاحتياجات الخاصة في مخيم حلاوة شمال غزة"],["Osama Saadallah and his children","أسامة سعد الله وأولاده","A displaced family that lost its home in Jabalia","عائلة نازحة فقدت منزلها في جباليا"],["Umm Ashour and her children","أم عاشور وأولادها","A mother of eight who lost her tent in western Gaza","أم لثمانية أطفال فقدت خيمتها في غرب غزة"],["A girl with disabilities - northern Gaza","طفلة من ذوي الاحتياجات الخاصة — شمال غزة","Her tent flooded with rainwater","خيمتها غرقت بمياه الأمطار"],["Wissam Alaaou","وسام علاؤو","16 years old - severe malnutrition and bone softening","16 سنة — سوء تغذية حاد وتلين في العظام"],["Faiz Nasser","فايز ناصر","A child with severe malnutrition and neurological disorders","طفل يعاني سوء تغذية حاداً واضطرابات عصبية"],["Issam Al-Nabih","عصام النبيه","One year and three months - needs urgent medical care","سنة وثلاثة أشهر — يحتاج تدخلاً طبياً عاجلاً"],["Amal Ahmad Abu Arar","أمل أحمد أبو عرار","8 months - a brain mass threatening her life","8 أشهر — كتلة في الدماغ تهدد حياتها"]]},
   /* الإطار الثاني يفتح الصفحة الثالثة المستقلة (page:"page3") = دليل منتجات المقاطعة.
      thumb = صورة الإطار في الصفحة الرئيسية (لم تتغير) — hero = بانر أعلى الصفحة الثالثة */
-  2:{page:"page3",thumb:"muqata3a-logo.jpg",hero:"muqata3a-logo.jpg",square:true,
-     title:{en:"Tech Labs",ar:" وجاهدوا بأموالكم"},
-     desc:{en:"Hands-on projects and tools",ar:" لعرض المنتجات والشركات التي تدعم الاحتلال اضغط هنا   "},
+  2:{page:"page3",thumb:"images/muqata3a-logo.jpg",hero:"images/muqata3a-logo.jpg",square:true,
+     title:{en:"Strive with your wealth",ar:" وجاهدوا بأموالكم"},
+     desc:{en:"To see the products and companies that support the occupation, tap here",ar:" لعرض المنتجات والشركات التي تدعم الاحتلال اضغط هنا   "},
      imageTitle:{en:"Boycott Products Guide",ar:"دليل منتجات المقاطعة"},
      text:{en:"A guide to products targeted by consumer boycott campaigns. Every entry shows the product and its company, the reason given by the campaign or publication, and a link to the source. Use the search box or the filters to browse.",
            ar:"دليل للمنتجات المستهدفة بحملات المقاطعة. يعرض كل منتج اسمه وشركته والسبب الذي ذكرته الحملة أو المنشور المرجعي، مع رابط المصدر. استخدم مربع البحث أو التصفية لتصفّح الأقسام."}}
@@ -403,9 +407,18 @@ PRODUCTS.forEach(p=>p.idx=norm([p.id,p.n[0],p.n[1],p.co[0],p.co[1],p.r.en,p.r.ar
 
 /* ========= الأدوات ========= */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let lang=localStorage.getItem("lang")||"en", current=null, p3=null, pd=null, p3Y=0, pushed=false, secPushed=false;
+let lang=localStorage.getItem("lang")||"ar", current=null, p3=null, pd=null, p3Y=0, pushed=false, secPushed=false;
+/* ========= روابط الصفحات: كل صفحة لها عنوان يمكن نسخه وإرساله ========= */
+const LINKS=(window.SITE_CONTENT&&window.SITE_CONTENT.links)||{};
+const SLUG_ACCOUNTS=LINKS.accounts||"accounts";
+const SLUG_BOYCOTT=LINKS.boycott||"boycott";
+const absLink=p=>location.origin+"/"+String(p==null?"":p).replace(/^\/+/,"");
+const urlAccounts=()=>absLink(SLUG_ACCOUNTS);
+const urlBoycott=()=>absLink(SLUG_BOYCOTT);
+const urlProduct=id=>absLink(SLUG_BOYCOTT+"/"+encodeURIComponent(id));
+const setUrl=u=>{try{history.replaceState(history.state||{d:0},"",u)}catch(_){}};
 /* زر الرجوع في الهاتف (History API): عمق الصفحة d = 0 الرئيسية، 1 قسم (معرض/دليل)، 2 تفاصيل منتج. */
-const pushSec=()=>{try{history.pushState({d:1},"");secPushed=true}catch(_){secPushed=false}};
+const pushSec=url=>{try{history.pushState({d:1},"",url||undefined);secPushed=true}catch(_){secPushed=false}};
 try{history.replaceState({d:0},"")}catch(_){}
 const home=$("#home"), gallery=$("#gallery"), gHero=$("#galleryHero"), page3=$("#page3"), p3Hero=$("#p3Hero"), page4=$("#page4");
 
@@ -413,16 +426,18 @@ const home=$("#home"), gallery=$("#gallery"), gHero=$("#galleryHero"), page3=$("
 function applyLang(l){
   lang=l; localStorage.setItem("lang",l);
   document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  if(window.SITE_I18N) window.SITE_I18N.set(l);
   $$("[data-i18n]").forEach(e=>e.textContent=UI[l][e.dataset.i18n]);
   $$("[data-i18n-aria]").forEach(e=>e.setAttribute("aria-label",UI[l][e.dataset.i18nAria]));
   $$("[data-i18n-title]").forEach(e=>e.title=UI[l][e.dataset.i18nTitle]);
   $("#frames").innerHTML=Object.entries(COLLECTIONS).map(([id,c])=>
     `<button class="frame" data-id="${id}"><div><h4>${c.title[l]}</h4><p>${c.desc[l]}</p></div><img class="thumb" src="${c.thumb}" alt="${c.title[l]}"></button>`).join("");
-  $$(".frame").forEach(f=>f.onclick=()=>openCollection(f.dataset.id));
+  $$("#frames .frame[data-id]").forEach(f=>f.onclick=()=>openCollection(f.dataset.id));
   $$("#langMenu button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   if(current) renderGallery(current);
   if(p3) renderPage3();
   if(pd!==null) renderProduct();
+  if(window.SITE_I18N) window.SITE_I18N.apply();
 }
 const langBtn=$("#langBtn"), menu=$("#langMenu");
 langBtn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden};
@@ -431,7 +446,6 @@ $$("#langMenu button").forEach(b=>b.onclick=()=>{applyLang(b.dataset.lang);menu.
 
 /* مسار صورة البطاقة: من قائمة images في المجموعة، وإلا النمط الاحتياطي gallery{id}-{n}.svg */
 const cardImg=(id,n)=>(COLLECTIONS[id].images||[])[n]||`images/gallery${id}-${n+1}.svg`;
-$("#homeCircle").src=IMAGES.homeCircle;
 
 /* ========= النسخ (Copy to Clipboard) — يعمل تلقائيًا لأي بطاقة حالية أو مستقبلية ========= */
 const copyBtn=key=>`<button type="button" class="copy" aria-label="${UI[lang][key]}" title="${UI[lang][key]}"><svg><use href="#i-copy"/></svg></button>`;
@@ -446,21 +460,97 @@ async function copyText(text){
     const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";
     document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
 }
+/* ========= عدّاد الزيارات على صور الأفاتار =========
+   الرقم يصل من الخادم مع الصفحة، ويزيد فورًا بعد أي نسخ (زر النسخ داخل البطاقة). */
+const VIEWS=(window.SITE_CONTENT&&window.SITE_CONTENT.views)||{};
+const viewsBadge=id=>`<span class="views-badge" data-item="${id}"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span class="views-label">${UI[lang].views}</span><b class="views-n">${VIEWS[id]||0}</b></span>`;
+async function noteCopy(id){
+  try{
+    const r=await fetch("track.php",{method:"POST",credentials:"same-origin",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:"id="+encodeURIComponent(id)+"&kind=copy"});
+    const j=await r.json();
+    if(j&&j.ok){
+      VIEWS[id]=j.count;
+      $$('.views-badge[data-item="'+id+'"] .views-n').forEach(n=>{n.textContent=j.count});
+    }
+  }catch(_){/* العدّاد لا يعطّل النسخ أبدًا */}
+}
 $("#grid").addEventListener("click",async e=>{
   const b=e.target.closest(".copy"); if(!b) return;
   e.stopPropagation();
   if(await copyText(b.previousElementSibling.textContent.trim())){
     showToast(UI[lang].copied); b.classList.add("done"); setTimeout(()=>b.classList.remove("done"),900);
+    const card=b.closest(".card");
+    const itemId=card?parseInt(card.dataset.item||"0",10):0;
+    if(itemId) noteCopy(itemId);
   }
 });
 
 /* ========= الصفحة الثانية ========= */
 function renderGallery(id){
   const c=COLLECTIONS[id]; gHero.src=c.hero; gHero.alt=c.title[lang]; gHero.classList.toggle("is-square",!!c.square);
+  if(c.heroVideo){
+    gHero.style.aspectRatio=c.heroRatio||"9 / 16"; gHero.style.height="auto"; gHero.style.width="100%"; gHero.style.maxHeight="none"; gHero.style.objectFit="contain";
+    let wrap=document.getElementById("galleryHeroWrap");
+    if(!wrap){
+      wrap=document.createElement("span"); wrap.id="galleryHeroWrap";
+      wrap.style.cssText="display:block;position:relative;line-height:0";
+      gHero.parentElement.insertBefore(wrap,gHero); wrap.appendChild(gHero);
+    }
+    let hv=document.getElementById("galleryHeroVideo");
+    if(!hv){
+      hv=document.createElement("video"); hv.id="galleryHeroVideo";
+      hv.autoplay=true; hv.muted=true; hv.loop=true; hv.playsInline=true; hv.preload="metadata";
+      hv.setAttribute("poster", c.heroPoster||c.hero);
+      hv.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border-radius:"+(getComputedStyle(gHero).borderRadius||"22px");
+      const sc=document.createElement("source"); sc.src=c.heroVideo; sc.type="video/mp4"; hv.appendChild(sc);
+      wrap.appendChild(hv);
+    }
+  }
   $("#gTitle").textContent=c.title[lang]; $("#gText").textContent=c.text[lang];
+  /* ترتيب الصفحة: الحديث في الأعلى مكان الصورة، والفيديو تحت العنوان فوق الكروت */
+  (function(){
+    const gMain=gHero.closest("main"), gTxt=$("#gText"), gTtl=$("#gTitle"), gGrid=$("#grid"), gBack=$("#backBtn");
+    if(!gMain||!gTxt||!gTtl||!gGrid||!gBack) return;
+    const heroBox=document.getElementById("galleryHeroWrap")||gHero;
+    if(gTxt.previousElementSibling!==gBack) gMain.insertBefore(gTxt,gBack.nextSibling);
+    if(heroBox.previousElementSibling!==gTtl) gMain.insertBefore(heroBox,gGrid);
+    let note=document.getElementById("donateNotice");
+    if(!note){
+      note=document.createElement("p"); note.id="donateNotice";
+      note.textContent="للعلم، هناك بعض الأشخاص في القطاع يمتلكون محافظ «فودافون كاش»";
+      note.style.cssText="background:var(--red);color:#fff;border-radius:16px;padding:14px 18px;margin:8px 0 16px;text-align:center;font-weight:700;font-size:clamp(1.15rem,4.2vw,1.3rem);line-height:1.9";
+    }
+    if(note.nextElementSibling!==heroBox) gMain.insertBefore(note,heroBox);
+  })();
   const i=lang==="ar"?1:0;
-  $("#grid").innerHTML=c.cards.map((k,n)=>
-    `<article class="card"><img src="${cardImg(id,n)}" alt="${k[i]}" loading="lazy"><h5><span>${k[i]}</span>${copyBtn("copyName")}</h5><p><span>${k[i+2]}</span>${copyBtn("copyDesc")}</p></article>`).join("");
+  // Each card opens its own page (item.php) with the text the admin wrote.
+  const allIds=((window.SITE_CONTENT||{}).collectionItems||{})[String(id)]||[];
+  const skip=(COLLECTIONS[id].skipIds)||[];
+  const ids=allIds.filter(x=>skip.indexOf(x)<0);
+  $("#grid").innerHTML=c.cards.map((k,n)=>{
+    const src=cardImg(id,n);
+    const itemId=ids[n]||0;
+    const vid=((COLLECTIONS[id].videos)||{})[itemId];
+    const media=vid
+      ? `<video autoplay muted loop playsinline preload="metadata" poster="${src}" aria-label="${k[i]}" style="width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block"><source src="${vid}" type="video/mp4"></video>`
+      : `<img src="${src}" alt="${k[i]}" loading="lazy">`;
+    const pic=itemId
+      ? `<a class="card-img-link" href="item.php?id=${itemId}" aria-label="${k[i]}">${media}</a>`
+      : media;
+    return `<article class="card" data-item="${itemId||""}"${itemId?` data-href="item.php?id=${itemId}" style="cursor:pointer"`:""}>${pic}${itemId?viewsBadge(itemId):""}<h5><span>${k[i]}</span></h5><p><span>${k[i+2]}</span></p></article>`;
+  }).join("");
+  const g=$("#grid");
+  if(!g.dataset.cardClick){
+    g.dataset.cardClick="1";
+    g.addEventListener("click",e=>{
+      if(e.target.closest("a,button")) return;
+      const card=e.target.closest("article.card");
+      const href=card&&card.getAttribute("data-href");
+      if(href) location.href=href;
+    });
+  }
 }
 
 /* ========= حركة انتقال الصورة (Shared Element) ========= */
@@ -484,18 +574,18 @@ function morph(from,to,swap){
                 {duration:650,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})
        .finished.then(()=>{clone.remove();to.style.visibility=""});
 }
-function openCollection(id){
-  if(COLLECTIONS[id].page==="page3") return openPage3(id);
+function openCollection(id,fromUrl){
+  if(COLLECTIONS[id].page==="page3") return openPage3(id,fromUrl);
   current=id; renderGallery(id);
   const thumb=$(`.frame[data-id="${id}"] .thumb`);
   morph(thumb,gHero,()=>{home.hidden=true;gallery.hidden=false;scrollTo(0,0)});
-  pushSec();
+  if(fromUrl){ setUrl(urlAccounts()); secPushed=false; } else pushSec(urlAccounts());
 }
 function closeGallery(){
   const thumb=$(`.frame[data-id="${current}"] .thumb`);
   morph(gHero,thumb,()=>{gallery.hidden=true;home.hidden=false;thumb.scrollIntoView({block:"center"});current=null});
 }
-$("#backBtn").onclick=()=>{ if(secPushed) history.back(); else closeGallery() };
+$("#backBtn").onclick=()=>{ if(secPushed) history.back(); else { closeGallery(); setUrl(absLink("")) } };
 /* ========= الصفحة الثالثة: دليل منتجات المقاطعة ========= */
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const P3={cat:"all",q:"",menu:false};
@@ -507,7 +597,7 @@ function badge(p){
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
 const productCard=(p,i,T)=>`<article class="pcard" data-id="${p.id}" tabindex="0" aria-label="${esc(p.n[i])} — ${T.open}">
-  <div class="pimg-wrap"><img class="pimg" src="${esc(photoSrc(p))}" data-id="${p.id}" alt="${esc(p.n[i])}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+  <a class="pimg-wrap" href="${urlProduct(p.id)}"><img class="pimg" src="${esc(photoSrc(p))}" data-id="${p.id}" alt="${esc(p.n[i])}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
   <div class="pbody">
     <h5 class="pname">${esc(p.n[i])}</h5>
     <div class="ppub"><img class="avatar" src="${esc(avatarSrc(p))}" alt="" loading="lazy"><span class="pco">${esc(p.co[i])}</span></div>
@@ -556,8 +646,9 @@ document.addEventListener("error",e=>{
 },true);
 /* فتح صفحة تفاصيل المنتج عند الضغط على البطاقة (الرابط داخل البطاقة يفتح المصدر فقط) */
 $("#p3Frames").addEventListener("click",e=>{
-  if(e.target.closest("a")) return;
-  const c=e.target.closest(".pcard"); if(c) openProduct(c.dataset.id);
+  if(e.target.closest("a.psrc")) return;          /* رابط المصدر يفتح كما هو */
+  const c=e.target.closest(".pcard"); if(!c) return;
+  e.preventDefault(); openProduct(c.dataset.id);
 });
 $("#p3Frames").addEventListener("keydown",e=>{
   if((e.key!=="Enter"&&e.key!==" ")||e.target.closest("a")) return;
@@ -582,17 +673,17 @@ document.addEventListener("keydown",e=>{
   const i=items.indexOf(document.activeElement);
   items[(i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length].focus();
 });
-function openPage3(id){
+function openPage3(id,fromUrl){
   p3=id; P3.q=""; P3.cat="all"; P3.menu=false; $("#p3Search").value=""; renderPage3();
   const thumb=$(`.frame[data-id="${id}"] .thumb`);
   morph(thumb,p3Hero,()=>{home.hidden=true;page3.hidden=false;scrollTo(0,0)});
-  pushSec();
+  if(fromUrl){ setUrl(urlBoycott()); secPushed=false; } else pushSec(urlBoycott());
 }
 function closePage3(){
   const thumb=$(`.frame[data-id="${p3}"] .thumb`);
   morph(p3Hero,thumb,()=>{page3.hidden=true;home.hidden=false;thumb.scrollIntoView({block:"center"});p3=null});
 }
-$("#p3Back").onclick=()=>{ if(secPushed) history.back(); else closePage3() };
+$("#p3Back").onclick=()=>{ if(secPushed) history.back(); else { closePage3(); setUrl(absLink("")) } };
 
 /* ========= صفحة تفاصيل المنتج ========= */
 function renderProduct(){
@@ -620,16 +711,17 @@ function renderProduct(){
   if(im.complete&&im.naturalWidth) im.onload();
   const a=$("#p4Src"); a.href=p.src.url; a.textContent=T.source+": "+p.src[lang]+" ↗";
 }
-function openProduct(id){
+function openProduct(id,fromUrl){
   pd=id; p3Y=window.scrollY; renderProduct();
   page3.hidden=true; page4.hidden=false; scrollTo(0,0);
-  try{history.pushState({d:2,pd:id},"");pushed=true}catch(_){pushed=false}
+  if(fromUrl){ setUrl(urlProduct(id)); pushed=false; return }
+  try{history.pushState({d:2,pd:id},"",urlProduct(id));pushed=true}catch(_){pushed=false}
 }
 function closeProduct(){
   if(pd===null) return;
   pd=null; page4.hidden=true; page3.hidden=false; scrollTo(0,p3Y);
 }
-$("#p4Back").onclick=()=>{if(pushed){pushed=false;history.back()}else closeProduct()};
+$("#p4Back").onclick=()=>{if(pushed){pushed=false;history.back()}else{closeProduct();setUrl(urlBoycott())}};
 addEventListener("popstate",e=>{
   const d=(e.state&&e.state.d)||0, cur=pd!==null?2:(p3!==null||current!==null?1:0);
   if(d>=cur){ if(d>cur){try{history.go(cur-d)}catch(_){}} return }   // تقدّم (Forward): أبقِ الواجهة والسجل متطابقين
@@ -638,3 +730,23 @@ addEventListener("popstate",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pd!==null)$("#p4Back").click()});
 applyLang(lang);
+
+/* ========= فتح الصفحة المكتوبة في الرابط مباشرة ========= */
+(function openInitialView(){
+  const init=window.SITE_CONTENT&&window.SITE_CONTENT.initial;
+  if(!init||!init.view) return;
+  if(init.view==="accounts"){
+    current="1"; renderGallery("1"); home.hidden=true; gallery.hidden=false; scrollTo(0,0); secPushed=false;
+  }else if(init.view==="boycott"||init.view==="product"){
+    p3="2"; P3.q=""; P3.cat="all"; P3.menu=false; renderPage3();
+    home.hidden=true; page3.hidden=false; scrollTo(0,0); secPushed=false;
+    if(init.view==="product"&&init.id){
+      if(PRODUCTS.some(p=>p.id===init.id)) openProduct(init.id,true);
+    }
+  }
+})();
+
+
+
+
+

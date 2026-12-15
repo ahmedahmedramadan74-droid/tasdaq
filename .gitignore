@@ -1,0 +1,12 @@
+# Real configuration with database credentials - never commit this.
+config.php
+
+# Uploaded images live only on the server.
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# Local junk
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 370" role="img" aria-label="بلّغ عن حالة محتاجة">
+  <rect width="400" height="370" fill="#111111"/>
+  <rect x="10" y="10" width="380" height="350" rx="28" fill="none" stroke="#ff0000" stroke-width="8"/>
+  <path d="M200 262c-46-34-78-60-78-96 0-25 19-44 44-44 15 0 27 7 34 18 7-11 19-18 34-18 25 0 44 19 44 44 0 36-32 62-78 96z"
+        fill="none" stroke="#ffffff" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M120 286h160" stroke="#ff0000" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="200" cy="86" r="15" fill="#ff0000"/>
+</svg>

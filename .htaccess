@@ -1,0 +1,68 @@
+# Tasdaq w Ansar - Apache / LiteSpeed settings for shared hosting (InfinityFree).
+# Every directive sits inside an <IfModule> guard, so a missing module is ignored
+# instead of taking the whole site down with a 500.
+
+# --- No directory listing anywhere -------------------------------------------
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+
+# --- Clean page links --------------------------------------------------------
+# /accounts, /boycott and /boycott/<product> are pages drawn inside index.php,
+# not files. Anything that is not a real file or folder is handed to index.php,
+# which maps the address to the right page and answers 404 for unknown ones.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # صفحة «بلّغ عن حالة محتاجة»: /report-case تفتح report.php
+  RewriteRule ^report-case/?$ report.php [L,QSA]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# --- Security headers --------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+
+# --- Private files are never served ------------------------------------------
+# Dotfiles (.htaccess, .gitignore, the login-attempt log), SQL dumps, logs,
+# docs, backups, and the installer / config files.
+<FilesMatch "(^\.|\.(sql|log|md|ini|bak|old|sh|env|txt)$|^(config\.php|config\.sample\.php|install\.php|upgrade\.php)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Version control and env files, wherever they are ------------------------
+<IfModule mod_alias.c>
+  RedirectMatch 404 "(?i)/\.git"
+  RedirectMatch 404 "(?i)/\.env"
+</IfModule>
+
+# --- Small caching win for the static assets (URLs carry ?v=mtime) -----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
